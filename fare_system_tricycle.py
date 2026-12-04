@@ -1,8 +1,3 @@
-# Generated from: fare_system.ipynb
-# Converted at: 2026-12-04T07:20:50.759Z
-# Next step (optional): refactor into modules & generate tests with RunCell
-# Quick start: pip install runcell
-
 # CS3 Pair Assessment: Fare System
 # Authors: Nathaniel C. Asaria
 # Section: Cesium
