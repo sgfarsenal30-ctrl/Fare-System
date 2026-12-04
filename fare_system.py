@@ -1,8 +1,9 @@
 # CS3 Pair Assessment: Fare System
-# Authors: Sophia Grace F. Arsenal
+# Authors: Sophia Grace F. Arsenal, Nathaniel C. Asaria
 # Section: Cesium
 
 from abc import ABC, abstractmethod
+
 
 class Vehicle(ABC):
     """Abstract base class for every public vehicle."""
@@ -19,23 +20,23 @@ class Vehicle(ABC):
 
     def get_capacity(self):
         return self.__capacity
-  
+
     def set_capacity(self, capacity):
-    if isinstance(capacity, int) and capacity > 0:
+      if isinstance(capacity, int) and capacity > 0:
         self.__capacity = capacity
-    else:
+      else:
         print("Invalid capacity.")
 
     @abstractmethod
     def compute_fare(self, distance_km):
         pass
-      
+
     @abstractmethod
     def describe(self):
         pass
 
-
 # ===== Jeepney class (Developer A) =====
+
 class Jeepney(Vehicle):
   def __init__(self, plate_number, capacity, route):
     super().__init__(plate_number, capacity)
@@ -57,3 +58,25 @@ class Jeepney(Vehicle):
     return f"Jeepney {self.plate_number} | Route: {self.__route} | Seats:  {self.capacity}"
     
 # ===== Tricycle class (Developer B) =====
+
+class Tricycle(Vehicle):
+    def __init__(self, plate_number, capacity, barangay):
+        super().__init__(plate_number, capacity)
+        self.__barangay = barangay
+
+    def get_barangay(self):
+        return self.__barangay
+
+    def set_barangay(self, barangay):
+        self.__barangay = barangay
+
+    def compute_fare(self, distance_km):
+        if distance_km <= 2:
+            return 20.00
+        else:
+            fare = 20.00 + (distance_km - 2) * 5.00
+            return round(fare, 2)
+
+    def describe(self):
+        return f"Tricycle {self.get_plate_number()} | Barangay: {self.__barangay} | Seats: {self.get_capacity()}"
+
