@@ -1,0 +1,67 @@
+# Generated from: fare_system.ipynb
+# Converted at: 2026-12-04T07:20:50.759Z
+# Next step (optional): refactor into modules & generate tests with RunCell
+# Quick start: pip install runcell
+
+# CS3 Pair Assessment: Fare System
+# Authors: Nathaniel C. Asaria
+# Section: Cesium
+
+from abc import ABC, abstractmethod
+
+
+class Vehicle(ABC):
+    """Abstract base class for every public vehicle."""
+
+    def __init__(self, plate_number, capacity):
+        self.__plate_number = plate_number
+        self.__capacity = capacity
+
+    def get_plate_number(self):
+        return self.__plate_number
+
+    def set_plate_number(self, plate_number):
+        self.__plate_number = plate_number
+
+    def get_capacity(self):
+        return self.__capacity
+
+    def set_capacity(self, capacity):
+      if isinstance(capacity, int) and capacity > 0:
+        self.__capacity = capacity
+      else:
+        print("Invalid capacity.")
+
+    @abstractmethod
+    def compute_fare(self, distance_km):
+        pass
+
+    @abstractmethod
+    def describe(self):
+        pass
+
+# ===== Jeepney class (Developer A) =====
+# ===== Tricycle class (Developer B) =====
+
+class Tricycle(Vehicle):
+    def __init__(self, plate_number, capacity, barangay):
+        super().__init__(plate_number, capacity)
+        self.__barangay = barangay
+
+    def get_barangay(self):
+        return self.__barangay
+
+    def set_barangay(self, barangay):
+        self.__barangay = barangay
+
+    def compute_fare(self, distance_km):
+        if distance_km <= 2:
+            return 20.00
+        else:
+            fare = 20.00 + (distance_km - 2) * 5.00
+            return round(fare, 2)
+
+    def describe(self):
+        return f"Tricycle {self.get_plate_number()} | Barangay: {self.__barangay} | Seats: {self.get_capacity()}"
+
+# ===== Test code (Part 6 only) =====
